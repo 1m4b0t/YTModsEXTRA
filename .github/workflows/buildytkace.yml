@@ -44,7 +44,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build IPA without YTLite
+    name: Build IPA wit YTKACE
     runs-on: macos-latest
     permissions:
       contents: write
@@ -228,6 +228,7 @@ jobs:
         run: |
           cd YTKACE
           make clean package DEBUG=0 FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless DISABLE_ROOTLESS_COMPAT_WARNING=1
+          tweak_version="$(awk '/^Version:/ {print $2}' YTKACE/control)"
           mv packages/*.deb ${{ github.workspace }}/ytkace.deb
         
       - name: Build YouPiP
@@ -381,19 +382,19 @@ jobs:
             tweaks="$tweaks $f"
           done
           
-          cyan -i youtube.ipa -o YTLitePlusEXTRA_NoYTLite_${{ env.YT_VERSION }}.ipa -uwef $tweaks -n "${{ inputs.display_name }}" -b ${{ inputs.bundle_id }}
+          cyan -i youtube.ipa -o YTKACE-EXTRA_${tweak_version}_YT_${YT_VERSION}.ipa -uwef $tweaks -n "${{ inputs.display_name }}" -b ${{ inputs.bundle_id }}
 
       - name: Create a Draft Release
         uses: softprops/action-gh-release@v3
         with:
-          tag_name: ytliteplusextra-ipa-noytlite${{ github.run_number }}
-          name: YTLitePlusEXTRA_NoYTLite_${{ env.YT_VERSION }} (${{ github.run_number }}) 
-          files: YTLitePlusEXTRA_NoYTLite_${{ env.YT_VERSION }}.ipa
+          tag_name: ytkace-extra-ipa${{ github.run_number }}
+          name: YTKACE-EXTRA_${tweak_version}_YT_${YT_VERSION} (${{ github.run_number }}) 
+          files: YTKACE-EXTRA_${tweak_version}_YT_${YT_VERSION}.ipa
           draft: true
 
       - name: Job Summary - Build Complete
         run: |
-          echo -e '### 🛠️ Build IPA wtihout YTLite Complete!' >> $GITHUB_STEP_SUMMARY
+          echo -e '### 🛠️ Build IPA wtih YTKACE Complete!' >> $GITHUB_STEP_SUMMARY
 
       - name: Job Summary - Output the Draft Release Link
         run: |
