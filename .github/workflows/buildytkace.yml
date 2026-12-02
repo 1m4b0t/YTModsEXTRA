@@ -222,7 +222,7 @@ jobs:
         run: |
           cd YTKACE
           make clean package DEBUG=0 FINALPACKAGE=1 THEOS_PACKAGE_SCHEME=rootless DISABLE_ROOTLESS_COMPAT_WARNING=1
-          tweak_version="$(awk '/^Version:/ {print $2}' YTKACE/control)"
+          tweak_version="$(awk '/^Version:/ {print $2}' control)"
           mv packages/*.deb ${{ github.workspace }}/ytkace.deb
         
       - name: Build YouPiP
