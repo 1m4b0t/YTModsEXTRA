@@ -50,7 +50,7 @@ concurrency:
 
 jobs:
   build:
-    name: Build IPA wit YTKACE
+    name: Build IPA with YTLite (external)
     runs-on: macos-latest
     permissions:
       contents: write
